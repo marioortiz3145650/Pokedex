@@ -1,0 +1,15 @@
+db.pokemons.find()
+db.pokemons.deleteMany({})
+db.pokemons.countDocuments()
+db.pokemons.find({ name: { $regex: "dito", $options: "i" } })
+db.pokemons.find().pretty()
+show collections
+db.getName()
+db.pokemons.countDocuments()// 5. Contar cuántos documentos hay en totaldb.pokemons.find({ name: { $regex: "dito", $options: "i" } })// 4. Buscar sin importar mayúsculas/minúsculas (regex)db.pokemons.find().pretty()// 3. Ver todos los documentos en pokemons (sin filtro)show collections// 2. Listar todas las colecciones en la BD// Debería retornar: "pokedex"db.getName()// 1. Verificar en qué base de datos estás
+use pokedex
+exit
+db.pokemons.find()
+db.pokemons.deleteOne({ name: "dito" })
+db.pokemons.find()
+use pokedex
+exit// Salirdb.pokemons.find()// Verificar que se eliminódb.pokemons.deleteOne({ _id: ObjectId("69a8b0a82d39649c88f46865") })// O eliminar por _id (reemplaza con el ID real)db.pokemons.deleteOne({ name: "dito" })// Eliminar por nombre (más fácil)db.pokemons.find()// Ver todos los registrosuse pokedex// Cambiar a la base de datos pokedex
