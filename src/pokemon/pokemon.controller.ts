@@ -23,17 +23,17 @@ export class PokemonController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.pokemonService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return await this.pokemonService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePokemonDto: UpdatePokemonDto) {
-    return this.pokemonService.update(+id, updatePokemonDto);
+  async update(@Param('id') id: string, @Body() updatePokemonDto: UpdatePokemonDto) {
+    return await this.pokemonService.update(+id, updatePokemonDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.pokemonService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return await this.pokemonService.remove(+id);
   }
 }

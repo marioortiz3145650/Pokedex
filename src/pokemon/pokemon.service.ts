@@ -1,4 +1,4 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { CreatePokemonDto } from './dto/create-pokemon.dto';
 import { UpdatePokemonDto } from './dto/update-pokemon.dto';
 import { InjectModel } from '@nestjs/mongoose';
@@ -44,15 +44,46 @@ export class PokemonService {
     .select('-__v')
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} pokemon`;
+  async findOne(no: number) {
+    let pokemon: Pokemon;
+    
+    pokemon = await this.pokemonModel.findOne({ no }).select('-__v');
+    
+    if (!pokemon) {
+      throw new NotFoundException(`Pokemon con número ${no} no encontrado`);
+    }
+    
+    return pokemon;
   }
 
-  update(id: number, updatePokemonDto: UpdatePokemonDto) {
-    return `This action updates a #${id} pokemon`;
+  async update(no: number, updatePokemonDto: UpdatePokemonDto) {
+    if (updatePokemonDto.name) {
+      updatePokemonDto.name = updatePokemonDto.name.toLowerCase();
+    }
+    
+    const pokemon = await this.pokemonModel.findOneAndUpdate(
+      { no },
+      updatePokemonDto,
+      { new: true }
+    ).select('-__v');
+    
+    if (!pokemon) {
+      throw new NotFoundException(`Pokemon con número ${no} no encontrado`);
+    }
+    
+    return pokemon;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} pokemon`;
+  async remove(no: number) {
+    const pokemon = await this.pokemonModel.findOneAndDelete({ no }).select('-__v');
+    
+    if (!pokemon) {
+      throw new NotFoundException(`Pokemon con número ${no} no encontrado`);
+    }
+    
+    return {
+      message: 'Pokemon eliminado correctamente',
+      pokemon
+    };
   }
 }
